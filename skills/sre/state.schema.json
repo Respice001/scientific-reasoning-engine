@@ -1,0 +1,1455 @@
+{
+  "type": "object",
+  "required": [
+    "version",
+    "id",
+    "question",
+    "mode",
+    "plan",
+    "events"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "question": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "mode": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "plan": {
+      "type": "object",
+      "required": [
+        "modes",
+        "action",
+        "stages",
+        "complexity",
+        "domains",
+        "check",
+        "uncertainty",
+        "limit",
+        "stop"
+      ]
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "extension"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "variable",
+                  "range",
+                  "reason",
+                  "base",
+                  "extended",
+                  "threshold",
+                  "optimum",
+                  "check"
+                ],
+                "properties": {
+                  "variable": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "range": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "base": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "extended": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "threshold": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "optimum": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "check": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "counterexample"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "assumption",
+                  "change",
+                  "baseline",
+                  "alternative",
+                  "check",
+                  "verdict"
+                ],
+                "properties": {
+                  "assumption": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "change": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "baseline": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "alternative": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "check": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "verdict": {
+                    "enum": [
+                      "維持",
+                      "限定",
+                      "撤回",
+                      "保留"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "frame"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "goal",
+                  "metric",
+                  "constraints",
+                  "variables",
+                  "assumptions",
+                  "unknown",
+                  "causal"
+                ],
+                "properties": {
+                  "goal": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "metric": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "constraints": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "variables": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "assumptions": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "unknown": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "causal": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "hypothesis"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "mechanism",
+                  "condition",
+                  "prediction",
+                  "falsifier"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "mechanism": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "condition": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "prediction": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "falsifier": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "evidence"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "claim",
+                  "origin",
+                  "source",
+                  "design",
+                  "limit",
+                  "status"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "claim": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "origin": {
+                    "enum": [
+                      "user",
+                      "external",
+                      "model",
+                      "derived"
+                    ]
+                  },
+                  "source": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "design": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "limit": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "status": {
+                    "enum": [
+                      "checked",
+                      "pending",
+                      "rejected"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "review"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "objection",
+                  "impact",
+                  "test"
+                ],
+                "properties": {
+                  "objection": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "impact": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "test": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "result"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "claim",
+                  "basis",
+                  "uncertainty",
+                  "next"
+                ],
+                "properties": {
+                  "claim": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "basis": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "uncertainty": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "next": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "design"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "endpoint",
+                  "control",
+                  "replication",
+                  "exclusion",
+                  "threshold"
+                ],
+                "properties": {
+                  "endpoint": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "control": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "replication": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "exclusion": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "threshold": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "tradeoff"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "options",
+                  "constraints",
+                  "values",
+                  "reversal"
+                ],
+                "properties": {
+                  "options": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "constraints": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "values": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "reversal": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "note"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "control"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "action"
+                ],
+                "properties": {
+                  "action": {
+                    "enum": [
+                      "pause",
+                      "resume",
+                      "conclude"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "calc"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "input",
+                  "output",
+                  "key"
+                ],
+                "properties": {
+                  "input": {
+                    "type": "object"
+                  },
+                  "output": {
+                    "type": "object"
+                  },
+                  "key": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "discovery"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "rows": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 1500
+                        },
+                        "family": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 1500
+                        },
+                        "change": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 1500
+                        },
+                        "prediction": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 1500
+                        },
+                        "rival": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 1500
+                        },
+                        "reject": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 1500
+                        },
+                        "test": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 1500
+                        },
+                        "origin": {
+                          "enum": [
+                            "known",
+                            "transfer",
+                            "reframe"
+                          ]
+                        },
+                        "impact": {
+                          "enum": [
+                            "local",
+                            "broad"
+                          ]
+                        },
+                        "cost": {
+                          "enum": [
+                            "ready",
+                            "later"
+                          ]
+                        },
+                        "evidence": {
+                          "enum": [
+                            "L0",
+                            "L1",
+                            "L2",
+                            "L3",
+                            "L4"
+                          ]
+                        },
+                        "checks": {
+                          "type": "object",
+                          "properties": {
+                            "model": {
+                              "enum": [
+                                "pass",
+                                "fail",
+                                "unknown"
+                              ]
+                            },
+                            "metric": {
+                              "enum": [
+                                "pass",
+                                "fail",
+                                "unknown"
+                              ]
+                            },
+                            "rival": {
+                              "enum": [
+                                "pass",
+                                "fail",
+                                "unknown"
+                              ]
+                            },
+                            "identification": {
+                              "enum": [
+                                "pass",
+                                "fail",
+                                "unknown"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "model",
+                            "metric",
+                            "rival",
+                            "identification"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "family",
+                        "change",
+                        "prediction",
+                        "rival",
+                        "reject",
+                        "test",
+                        "origin",
+                        "impact",
+                        "cost",
+                        "evidence",
+                        "checks"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "rows"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "evolution"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "rows": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 1500
+                        },
+                        "family": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 1500
+                        },
+                        "prediction": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 1500
+                        },
+                        "rival": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 1500
+                        },
+                        "reject": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 1500
+                        },
+                        "test": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 1500
+                        },
+                        "evidence": {
+                          "enum": [
+                            "L0",
+                            "L1",
+                            "L2",
+                            "L3",
+                            "L4"
+                          ]
+                        },
+                        "checks": {
+                          "type": "object",
+                          "properties": {
+                            "model": {
+                              "enum": [
+                                "pass",
+                                "fail",
+                                "unknown"
+                              ]
+                            },
+                            "metric": {
+                              "enum": [
+                                "pass",
+                                "fail",
+                                "unknown"
+                              ]
+                            },
+                            "rival": {
+                              "enum": [
+                                "pass",
+                                "fail",
+                                "unknown"
+                              ]
+                            },
+                            "identification": {
+                              "enum": [
+                                "pass",
+                                "fail",
+                                "unknown"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "model",
+                            "metric",
+                            "rival",
+                            "identification"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "model": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 1500
+                        },
+                        "source": {
+                          "type": "string",
+                          "pattern": "\\S",
+                          "maxLength": 1500
+                        },
+                        "parents": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "\\S",
+                            "maxLength": 1500
+                          },
+                          "maxItems": 2,
+                          "uniqueItems": true
+                        },
+                        "op": {
+                          "enum": [
+                            "seed",
+                            "mutation",
+                            "cross",
+                            "immigrant"
+                          ]
+                        },
+                        "proof": {
+                          "type": "object",
+                          "required": [
+                            "model",
+                            "metric",
+                            "rival",
+                            "identification"
+                          ],
+                          "properties": {
+                            "model": {
+                              "type": "string",
+                              "maxLength": 1500
+                            },
+                            "metric": {
+                              "type": "string",
+                              "maxLength": 1500
+                            },
+                            "rival": {
+                              "type": "string",
+                              "maxLength": 1500
+                            },
+                            "identification": {
+                              "type": "string",
+                              "maxLength": 1500
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "family",
+                        "prediction",
+                        "rival",
+                        "reject",
+                        "test",
+                        "evidence",
+                        "checks",
+                        "model",
+                        "source",
+                        "parents",
+                        "op",
+                        "proof"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "rows"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "anomaly"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "input",
+                  "output"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "required": [
+                      "rows",
+                      "unit"
+                    ]
+                  },
+                  "output": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "diagnosis"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "input",
+                  "output"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "required": [
+                      "hypotheses",
+                      "tests"
+                    ]
+                  },
+                  "output": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "bayes"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "input",
+                  "output"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "required": [
+                      "prior",
+                      "likelihood"
+                    ]
+                  },
+                  "output": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "meta"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "input",
+                  "output"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "required": [
+                      "checks"
+                    ]
+                  },
+                  "output": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "question"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "input",
+                  "output"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "required": [
+                      "rows"
+                    ]
+                  },
+                  "output": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "model_audit"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "input",
+                  "output"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "required": [
+                      "target",
+                      "unit",
+                      "domain",
+                      "interval",
+                      "checks"
+                    ]
+                  },
+                  "output": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "experimental_audit"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "input",
+                  "output"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "required": [
+                      "levels",
+                      "sequence"
+                    ]
+                  },
+                  "output": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "deduction"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "input",
+                  "output"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "required": [
+                      "cases",
+                      "unit",
+                      "tol",
+                      "expected"
+                    ]
+                  },
+                  "output": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "integration"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "input",
+                  "output"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "required": [
+                      "parents",
+                      "bridge",
+                      "tests",
+                      "unit",
+                      "margin"
+                    ]
+                  },
+                  "output": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "reframe"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "input",
+                  "output"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "required": [
+                      "original",
+                      "goal",
+                      "facts",
+                      "constraints",
+                      "assumptions",
+                      "branches"
+                    ]
+                  },
+                  "output": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "cross_exam"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "input",
+                  "output"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "required": [
+                      "claims"
+                    ]
+                  },
+                  "output": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "kind",
+              "time",
+              "data"
+            ],
+            "properties": {
+              "kind": {
+                "const": "question_evolution"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "input",
+                  "output"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "required": [
+                      "original",
+                      "goal",
+                      "keep",
+                      "rounds"
+                    ]
+                  },
+                  "output": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
