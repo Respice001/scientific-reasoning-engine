@@ -4,14 +4,15 @@
 
 # Scientific Reasoning Engine
 
-**科学的な問いを、検証可能な仮説と次の実験へ。**
+**Instantのまま、もう少し深く考えてもらう。**
 
-*An LLM-based framework for scientific reasoning, discovery and validation.*
+*A personal, LLM-built plugin for getting more out of ChatGPT Instant.*
 
 ![Version 0.15.1](https://img.shields.io/badge/version-0.15.1-075E68?style=flat-square)
 ![20 skills](https://img.shields.io/badge/skills-20-112D43?style=flat-square)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-306998?style=flat-square)
-![Research prototype](https://img.shields.io/badge/status-research%20prototype-64748B?style=flat-square)
+![Personal project](https://img.shields.io/badge/personal-project-64748B?style=flat-square)
+![LLM built](https://img.shields.io/badge/development-by%20LLM-075E68?style=flat-square)
 
 日本語 · [English](README.en.md)
 
@@ -25,11 +26,15 @@
 
 ## 概要
 
-**Scientific Reasoning Engine（SRE）** は、大規模言語モデル（LLM）による科学的問題解決を支援する、ChatGPT向けのプラグインである。
+**Scientific Reasoning Engine（SRE）** は、ChatGPT Instant（即時応答）を日常的にもっと便利に使うために作った、個人のプラグインです。
 
-限られた推論資源の下で、仮説生成・理論からの演繹・反証・定量検証・識別実験の設計を組み合わせる。問いの目的や複雑さに応じて必要な工程を選択し、結論の適用範囲と残された不確かさを明らかにする。
+### なぜ作ったのか
 
-研究上の中心的な問いは、**同一のモデルと利用条件で、推論手順の設計によって回答の科学的妥当性をどこまで改善できるか**である。
+> 上位の推論モデルの利用枠を温存しながら、Instantでもう少し深い回答を得られないだろうか。
+
+きっかけは、そんな少しケチな発想です。私は研究者でもソフトウェアエンジニアでもないアマチュアで、プラグインの開発作業はすべてLLMに任せています。自分では使いたい機能や目的を伝え、実際に使いながら改善を依頼しています。
+
+SREには、仮説の生成、反証、定量検算、文献確認など、科学・技術の質問に役立ちそうな手順をまとめています。普段のInstantで、もう少し納得できる回答が得られれば十分です。
 
 ### 設計思想
 
@@ -39,7 +44,7 @@
 | **識別可能性** | 各仮説が異なる予測を生む条件と、仮説を区別できる観測を明示する。 |
 | **科学的妥当性** | 反例、原典、単位、境界条件、交絡因子、独立検算を必要に応じて確認する。 |
 | **資源効率** | 単純問は簡潔に回答し、判断を変え得る検証を優先する。 |
-| **追跡可能性** | 根拠、仮定、計算結果、未解決事項を研究状態として記録する。 |
+| **追跡可能性** | 根拠、仮定、計算結果、未解決事項を引継ぎ情報として記録する。 |
 
 <a id="architecture"></a>
 
@@ -57,7 +62,7 @@ flowchart TD
     F --> G{"Review · Discriminating predictions"}
     G -->|New evidence or counterexample| E
     G -->|Stop condition| H["Conditional conclusion · Next test"]
-    H --> I["Research state / Handoff"]
+    H --> I["Session state / Handoff"]
 ```
 
 計算補助はホストのPython環境を利用できる場合に実行する。同梱プログラムで処理できない場合の代替手順も備える。SRE自体はモデルの重みを変更せず、別エージェントや外部有料APIを起動しない。
@@ -130,7 +135,7 @@ print(result["covariance_g_s"])       # -3.0
 | 分析化学・環境計測 | 異常ブランクの原因切り分け、物質収支、測定法の妥当性 |
 | 生命科学・バイオインフォマティクス | オミクスデータの解釈、競合する生物学的機序、交絡の検討 |
 | 物理・工学 | 数理モデルの成立条件、設計原理の探索、極限・反例の検討 |
-| 研究開発 | 新規仮説の生成、識別実験の設計、研究課題の発見 |
+| 自由な科学的考察 | 新規仮説の生成、実験のアイデア、見落とした疑問の探索 |
 
 <a id="getting-started"></a>
 
@@ -187,7 +192,7 @@ scientific-reasoning-engine/
 ├── skills/
 │   ├── sre/                        # 統括スキル
 │   │   ├── SKILL.md
-│   │   ├── state.schema.json       # 研究状態のデータ構造
+│   │   ├── state.schema.json       # 引継ぎ情報のデータ構造
 │   │   ├── references/instant.md   # 対応比較試験の手順
 │   │   └── scripts/
 │   │       ├── sre.py              # 経路選択・計算・状態検証
@@ -205,7 +210,7 @@ scientific-reasoning-engine/
 
 ## 性能評価
 
-SREの目的は、限られた推論資源で科学的妥当性を向上させることにある。その有効性は、同一モデル・資料・ツール・利用条件での対応比較により評価する。
+SREを使ったときに回答がどの程度変わるかを比較するための補助ツールも同梱しています。比較する場合は同一モデル・資料・ツール・利用条件を揃えます。
 
 | 評価軸 | 指標 |
 | :--- | :--- |
@@ -217,20 +222,21 @@ SREの目的は、限られた推論資源で科学的妥当性を向上させ�
 評価補助ツールは [`benchmark.py`](skills/sre/scripts/benchmark.py) と [`trial.py`](skills/sre/scripts/trial.py)。手順は [Instant 比較試験](skills/sre/references/instant.md) を参照。試験条件の固定、回答から条件名を除いた採点、対応集計を支援する。自動的にLLMを呼び出して真偽を判定する機能は含まれない。
 
 > [!IMPORTANT]
-> 現段階は研究プロトタイプであり、一般的な回答性能の改善、利用枠の削減、実務上の有効性を確立する定量的な評価結果は未掲載である。未知の機序や新規性に関する主張には、独立した文献確認・実験・査読が必要となる。
+> 個人の試作プラグインです。回答品質が必ず向上することや、利用枠を消費しないことを保証するものではありません。ChatGPT側のモデル選択・利用枠・課金はSREで制御できません。回答の正しさは必要に応じて確認してください。
 
-## 今後の開発
+## 今後の改善候補
 
-- [ ] 未使用の課題群と独立評価者による比較試験
-- [ ] 推論品質・独創性・応答時間の関係の評価
-- [ ] ChatGPT Businessでの動作確認と適用事例の蓄積
-- [ ] 研究状態の再現性・引継ぎ・可視化の継続改善
+- [ ] 普段使いで気づいた不具合や冗長な処理の修正
+- [ ] Instantでの回答品質と応答時間の比較
+- [ ] ChatGPT Businessでの動作確認
+- [ ] 会話の引継ぎや図解の改善
 
 ## プロジェクト情報
 
-個人の研究開発プロジェクトとして、科学的推論手順の設計と評価を進めている。
+個人の趣味・実用のために作ったプロジェクトです。
 
-- 開発・管理 — [Respice001](https://github.com/Respice001)
+- 発案・利用・改善依頼・管理 — [Respice001](https://github.com/Respice001)
+- 設計・実装・開発作業 — LLMに委任
 - 実装 — Markdown skills / JSON / Python
 - 収録バージョン — 0.15.1
 - ライセンス — 未設定
@@ -239,7 +245,7 @@ SREの目的は、限られた推論資源で科学的妥当性を向上させ�
 
 <div align="center">
 
-**Scientific Reasoning Engine · SRE Project**
+**Scientific Reasoning Engine**
 
 *Question precisely. Explore broadly. Verify critically.*
 
