@@ -1,0 +1,13 @@
+{
+ "$schema":"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+ "name":"scientific-reasoning-engine","version":"0.15.1",
+ "description":"科学的な問いの構造化、競合仮説、文献確認、数値検算と研究状態の引継ぎ。",
+ "author":{"name":"SRE Project"},
+ "extensions":{"com.openai":{"interface":{
+ "displayName":"Scientific Reasoning Engine (SRE)","shortDescription":"競合仮説・反証・数値検算で科学的考察を支援",
+ "longDescription":"問いに応じて必要な検証を選び、根拠と不確かさ、結論を変える観測を整理します。Python利用時は単位と計算を検査できます。",
+ "developerName":"SRE Project","category":"Productivity","capabilities":["Interactive"],
+ "logo":"./assets/sre.png","composerIcon":"./assets/sre.png",
+ "defaultPrompt":["SREでこの仮説を反証して","SREで定量的に検証して","SREで研究状態を引き継いで"]
+ }}}
+}
