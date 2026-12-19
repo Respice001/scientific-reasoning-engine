@@ -4,14 +4,15 @@
 
 # Scientific Reasoning Engine
 
-**From scientific questions to testable hypotheses and the next experiment.**
+**Get a little more out of ChatGPT Instant.**
 
-*An LLM-based framework for scientific reasoning, discovery and validation.*
+*A personal collection of scientific reasoning and verification skills, built by LLMs.*
 
 ![Version 0.15.1](https://img.shields.io/badge/version-0.15.1-075E68?style=flat-square)
 ![20 skills](https://img.shields.io/badge/skills-20-112D43?style=flat-square)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-306998?style=flat-square)
-![Research prototype](https://img.shields.io/badge/status-research%20prototype-64748B?style=flat-square)
+![Personal project](https://img.shields.io/badge/personal-project-64748B?style=flat-square)
+![LLM built](https://img.shields.io/badge/development-by%20LLM-075E68?style=flat-square)
 
 [日本語](README.md) · English
 
@@ -23,11 +24,15 @@
 
 ## Overview
 
-**Scientific Reasoning Engine (SRE)** is a ChatGPT plugin designed to support scientific problem solving with large language models.
+**Scientific Reasoning Engine (SRE)** is a personal plugin I made to get more out of everyday use of ChatGPT Instant.
 
-It combines hypothesis generation, deduction, falsification, quantitative verification, and the design of experiments that distinguish competing explanations. Workflows are selected according to the purpose and complexity of a question, with emphasis on the conditions under which conclusions hold and the uncertainties that remain.
+### Why I made it
 
-The central research question is **how much scientific validity can be improved through the design of reasoning procedures under the same model and usage conditions.**
+> Could I get a little more depth from Instant while saving my allowance for higher-reasoning models?
+
+It started with that rather frugal idea. I am an amateur, neither a researcher nor a software engineer. I delegate all plugin development to LLMs. My role is to describe what I want the plugin to do, use it, and ask for improvements.
+
+SRE brings together procedures that may help with scientific and technical questions, such as generating hypotheses, testing counterarguments, checking calculations and consulting sources. If it helps me get more satisfactory answers from Instant in everyday use, that is enough.
 
 ### Design principles
 
@@ -37,11 +42,11 @@ The central research question is **how much scientific validity can be improved 
 | **Identifiability** | Identify conditions that yield distinct predictions and observations that discriminate between hypotheses. |
 | **Scientific validity** | Check counterexamples, primary sources, units, boundary conditions, confounding and independent calculations where appropriate. |
 | **Resource efficiency** | Answer simple questions directly and prioritize checks that could change the conclusion. |
-| **Traceability** | Record evidence, assumptions, calculations and unresolved questions for subsequent research. |
+| **Traceability** | Record evidence, assumptions, calculations and unresolved questions for later sessions. |
 
 ## Architecture
 
-SRE contains 20 natural-language skills and Python utilities for structured analysis, numerical checks, evaluation and research records. The diagram illustrates a possible workflow for a complex scientific question. Selected steps depend on the request and capabilities available in the host environment.
+SRE contains 20 natural-language skills and Python utilities for structured analysis, numerical checks, evaluation and session records. The diagram illustrates a possible workflow for a complex scientific question. Selected steps depend on the request and capabilities available in the host environment.
 
 ```mermaid
 flowchart TD
@@ -53,7 +58,7 @@ flowchart TD
     F --> G{"Review · Discriminating predictions"}
     G -->|New evidence or counterexample| E
     G -->|Stop condition| H["Conditional conclusion · Next test"]
-    H --> I["Research state / Handoff"]
+    H --> I["Session state / Handoff"]
 ```
 
 The host's Python environment is used for calculations when available. Alternative procedures are provided when packaged utilities cannot be executed. SRE itself does not modify model weights, invoke additional agents or call external paid APIs.
@@ -126,7 +131,7 @@ print(result["covariance_g_s"])       # -3.0
 | Analytical chemistry and environmental monitoring | Troubleshooting blank measurements, mass balances, method validation |
 | Life sciences and bioinformatics | Omics interpretation, competing biological mechanisms, confounding |
 | Physics and engineering | Model assumptions, physical design principles, limiting cases |
-| Research and development | Hypothesis generation, discriminating experiments, research question discovery |
+| Exploring scientific ideas | Hypothesis generation, experiment ideas, overlooked questions |
 
 ## Getting started
 
@@ -155,7 +160,7 @@ Check units, assumptions, boundary conditions and conditions that reverse the co
 ```
 
 ```text
-Use SRE to reframe this research question and explore alternative hypotheses.
+Use SRE to reframe this question and explore alternative hypotheses.
 ```
 
 ### Python utilities
@@ -181,7 +186,7 @@ scientific-reasoning-engine/
 ├── skills/
 │   ├── sre/                        # Main coordination skill
 │   │   ├── SKILL.md
-│   │   ├── state.schema.json       # Research-state schema
+│   │   ├── state.schema.json       # Session-state schema
 │   │   ├── references/instant.md   # Paired trial protocol
 │   │   └── scripts/
 │   │       ├── sre.py              # Routing, calculations and state validation
@@ -197,7 +202,7 @@ scientific-reasoning-engine/
 
 ## Evaluation
 
-SRE is designed to improve scientific reasoning under constrained resources. Its effectiveness should be evaluated through paired comparisons using the same model, materials, tools and usage conditions.
+The plugin includes utilities for comparing answers with and without SRE. If used, comparisons should keep the model, materials, tools and usage conditions consistent.
 
 | Dimension | Metrics |
 | :--- | :--- |
@@ -209,20 +214,21 @@ SRE is designed to improve scientific reasoning under constrained resources. Its
 The offline [benchmark](skills/sre/scripts/benchmark.py) and [trial](skills/sre/scripts/trial.py) utilities support protocol locking, removal of condition labels for grading, and paired descriptive statistics. See the [trial procedure](skills/sre/references/instant.md) (Japanese). They do not automatically call an LLM to decide scientific truth.
 
 > [!IMPORTANT]
-> SRE is a research prototype. Quantitative results establishing general performance improvements, lower usage quotas or practical effectiveness have not yet been published in this repository. Claims about novel mechanisms or originality require independent literature review, experimentation and peer review.
+> This is a personal prototype. It does not guarantee better answers or zero usage of quotas. SRE cannot control ChatGPT’s model selection, quotas or billing. Check the accuracy of its answers as needed.
 
-## Roadmap
+## Ideas for future improvements
 
-- [ ] Paired evaluation on held-out tasks with independent graders
-- [ ] Characterize trade-offs between scientific quality, originality and response time
-- [ ] Validate installation in ChatGPT Business and document application cases
-- [ ] Improve reproducibility, research-state handoff and visualization
+- [ ] Fix issues and unnecessary steps encountered in everyday use
+- [ ] Compare answer quality and response time with Instant
+- [ ] Check installation in ChatGPT Business
+- [ ] Improve session handoff and diagrams
 
 ## Project information
 
-An independent research and development project exploring the design and evaluation of scientific reasoning workflows.
+A personal hobby project built for practical everyday use.
 
-- Developer and maintainer — [Respice001](https://github.com/Respice001)
+- Idea, usage, improvement requests and maintenance — [Respice001](https://github.com/Respice001)
+- Design, implementation and development — delegated to LLMs
 - Implementation — Markdown skills / JSON / Python
 - Included version — 0.15.1
 - License — not specified
@@ -231,7 +237,7 @@ An independent research and development project exploring the design and evaluat
 
 <div align="center">
 
-**Scientific Reasoning Engine · SRE Project**
+**Scientific Reasoning Engine**
 
 *Question precisely. Explore broadly. Verify critically.*
 
